@@ -25,6 +25,8 @@ FROM dependencies AS api-dependencies
 RUN npm prune --omit=dev --ignore-scripts
 
 FROM ${NODE_IMAGE} AS api
+ARG APP_UID=1000
+ARG APP_GID=1000
 ENV NODE_ENV=production API_HOST=0.0.0.0 API_PORT=4000 UPLOAD_DIR=/var/lib/vcard/media
 WORKDIR /app
 COPY --from=api-dependencies /app/node_modules ./node_modules
@@ -37,7 +39,7 @@ COPY --from=build /app/packages/qr-engine/dist ./packages/qr-engine/dist
 COPY --from=build /app/packages/qr-engine/assets ./packages/qr-engine/assets
 COPY --from=build /app/package.json ./package.json
 COPY scripts/runtime-secrets.mjs ./scripts/runtime-secrets.mjs
-RUN mkdir -p /var/lib/vcard/media && chown node:node /var/lib/vcard/media
+RUN if [ "$APP_GID" != "1000" ]; then groupmod -o -g "$APP_GID" node; fi && if [ "$APP_UID" != "1000" ]; then usermod -o -u "$APP_UID" -g "$APP_GID" node; fi && mkdir -p /var/lib/vcard/media && chown -R node:node /var/lib/vcard/media
 USER node
 EXPOSE 4000
 CMD ["node", "--import", "./scripts/runtime-secrets.mjs", "apps/api/dist/server.js"]
@@ -52,10 +54,12 @@ EXPOSE 3000
 CMD ["node", "apps/web/server.js"]
 
 FROM build AS tools
+ARG APP_UID=1000
+ARG APP_GID=1000
 RUN apt-get update && apt-get install -y --no-install-recommends libgssapi-krb5-2 ca-certificates && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production UPLOAD_DIR=/var/lib/vcard/media
 COPY --from=database-tools /usr/bin/mongodump /usr/local/bin/mongodump
 COPY --from=database-tools /usr/bin/mongorestore /usr/local/bin/mongorestore
-RUN mkdir -p /backups/.staging /var/lib/vcard/media && chown -R node:node /backups /var/lib/vcard/media
+RUN if [ "$APP_GID" != "1000" ]; then groupmod -o -g "$APP_GID" node; fi && if [ "$APP_UID" != "1000" ]; then usermod -o -u "$APP_UID" -g "$APP_GID" node; fi && mkdir -p /backups/.staging /var/lib/vcard/media && chown -R node:node /backups /var/lib/vcard/media
 USER node
 ENTRYPOINT ["node", "--import", "./scripts/runtime-secrets.mjs", "--import", "tsx"]

@@ -277,10 +277,18 @@ try {
       [targetConfig, targetProject, 'vcard_restored'],
     ] as const) {
       await prepareRelease({ directory, origin, project, httpPort, database });
+      const hostUid =
+        process.platform === 'linux' && typeof process.getuid === 'function'
+          ? process.getuid()
+          : 1000;
+      const hostGid =
+        process.platform === 'linux' && typeof process.getgid === 'function'
+          ? process.getgid()
+          : 1000;
       await writeFile(
         join(directory, 'release.env'),
         (await readFile(join(directory, 'release.env'), 'utf8')) +
-          `RELEASE_API_IMAGE=${images.api}\nRELEASE_WEB_IMAGE=${images.web}\nRELEASE_TOOLS_IMAGE=${images.tools}\n`,
+          `RELEASE_API_IMAGE=${images.api}\nRELEASE_WEB_IMAGE=${images.web}\nRELEASE_TOOLS_IMAGE=${images.tools}\nRELEASE_UID=${hostUid}\nRELEASE_GID=${hostGid}\n`,
         { mode: 0o600 },
       );
     }

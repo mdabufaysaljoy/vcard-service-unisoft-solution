@@ -77,7 +77,12 @@ services:
   api:
     <<: *security
     image: ${RELEASE_API_IMAGE:-vcard-api:local}
-    build: { context: ., target: api }
+    build:
+      context: .
+      target: api
+      args:
+        APP_UID: ${RELEASE_UID:-1000}
+        APP_GID: ${RELEASE_GID:-1000}
     environment:
       <<: *app-environment
       API_HOST: 0.0.0.0
@@ -166,7 +171,12 @@ services:
       retries: 10
   tools:
     image: ${RELEASE_TOOLS_IMAGE:-vcard-tools:local}
-    build: { context: ., target: tools }
+    build:
+      context: .
+      target: tools
+      args:
+        APP_UID: ${RELEASE_UID:-1000}
+        APP_GID: ${RELEASE_GID:-1000}
     profiles: [ops]
     environment:
       <<: *app-environment
