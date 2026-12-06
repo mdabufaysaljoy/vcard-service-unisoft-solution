@@ -1,0 +1,24 @@
+# Local development database only. Not a production deployment.
+services:
+  mongo:
+    image: mongo:8.0
+    command: ['mongod', '--replSet', 'rs0', '--bind_ip_all']
+    ports:
+      - '127.0.0.1:27018:27017'
+    volumes:
+      - mongo-dev:/data/db
+      - ./infra/mongo/init-rs.js:/init-rs.js:ro
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'mongosh',
+          '--quiet',
+          '--eval',
+          'quit(db.adminCommand({ping:1}).ok ? 0 : 1)',
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  mongo-dev:

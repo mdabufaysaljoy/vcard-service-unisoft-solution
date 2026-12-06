@@ -1,0 +1,11 @@
+node_modules
+.next
+.next-verify
+dist
+package-lock.json
+requirements.md
+coverage
+playwright-report
+test-results
+
+apps/web/next-env.d.ts

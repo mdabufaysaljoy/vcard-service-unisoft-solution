@@ -1,0 +1,755 @@
+.vcard {
+  width: 100%;
+  max-width: 440px;
+  min-width: 0;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  background: white;
+  color: #182c3b;
+  border: 1px solid #dfe7e4;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px #183a3010;
+  overflow-wrap: anywhere;
+}
+.vcard-profile {
+  margin-bottom: 1.5rem;
+}
+.vcard-rule {
+  width: 44px;
+  height: 5px;
+  background: var(--vcard-accent);
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+.vcard[style*='center'] .vcard-rule {
+  margin-left: auto;
+  margin-right: auto;
+}
+.vcard-name {
+  margin: 0 0 0.6rem;
+  font:
+    650 1.8rem/1.2 Arial,
+    Helvetica,
+    sans-serif;
+  letter-spacing: -0.035em;
+  color: #182c3b;
+}
+.vcard-role {
+  margin: 0.35rem 0;
+  color: #465e6d;
+  font-size: 1rem;
+}
+.vcard-organization {
+  margin: 0.35rem 0;
+  color: #465e6d;
+  font-size: 0.95rem;
+}
+.vcard-summary {
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 1.5rem 0;
+  color: #465e6d;
+}
+.vcard-contacts {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.vcard-contacts a,
+.vcard-invalid-contact {
+  border: 1px solid #dfe7e4;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  padding: 0.85rem 1rem;
+  min-height: 48px;
+  color: #182c3b;
+  background: #f8faf9;
+}
+.vcard-contacts a:hover {
+  border-color: var(--vcard-accent);
+}
+.vcard-contacts a:focus-visible {
+  outline: 3px solid var(--vcard-accent);
+  outline-offset: 4px;
+}
+.vcard-contact-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: #465e6d;
+}
+.vcard-contact-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.vcard-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.vcard-contacts a {
+  background: var(--vcard-accent);
+  color: var(--vcard-on-accent);
+}
+.vcard-contacts a .vcard-contact-label {
+  color: inherit;
+}
+/* Canonical blocks keep their document order in every original template. */
+.vcard {
+  background: var(--vcard-bg);
+  color: var(--vcard-body);
+  font-size: inherit;
+}
+.vcard *,
+.vcard *::before,
+.vcard *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.vcard .vcard-name {
+  font-family: inherit;
+  font-size: min(var(--vcard-heading-size), clamp(24px, 6vw, 48px));
+  color: var(--vcard-heading);
+}
+.vcard .vcard-role,
+.vcard .vcard-organization,
+.vcard .vcard-summary {
+  color: var(--vcard-body);
+  font-size: inherit;
+}
+.vcard section + section,
+.vcard section + nav {
+  margin-top: 1.5rem;
+}
+.vcard h2:not(.vcard-name),
+.vcard h3,
+.vcard h4 {
+  color: var(--vcard-heading);
+  font-size: 1.1em;
+  margin: 0 0 0.75rem;
+  font-weight: 650;
+}
+.vcard a {
+  overflow-wrap: anywhere;
+}
+.vcard a:focus-visible {
+  outline: 3px solid var(--vcard-heading);
+  outline-offset: 4px;
+}
+.vcard-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 0 1rem;
+  background: var(--vcard-secondary);
+  border: 3px solid var(--vcard-bg);
+}
+.vcard-cover-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+  background: var(--vcard-secondary);
+}
+.vcard-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: 0;
+  margin: 0;
+  background: transparent;
+}
+.vcard-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: left;
+}
+.vcard-contact-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.vcard-contact-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.vcard-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.vcard-inline-icon {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--vcard-secondary);
+  color: var(--vcard-accent);
+}
+.vcard-map-wrap {
+  margin: 0.85rem 0 0.5rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--vcard-heading) 14%, transparent);
+  background: var(--vcard-secondary);
+}
+.vcard-map-frame {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: 0;
+  pointer-events: auto;
+  touch-action: auto;
+}
+.vcard-profile-inner {
+  position: relative;
+}
+.vcard-company {
+  border-left: 3px solid var(--vcard-accent);
+  padding: 0.25rem 0 0.25rem 1rem;
+  margin: 1rem 0;
+}
+.vcard-company p {
+  margin: 0.4rem 0;
+}
+.vcard-company a,
+.vcard-link {
+  color: var(--vcard-heading);
+  text-underline-offset: 4px;
+  display: inline-block;
+  padding: 0.6rem 0;
+  min-height: 44px;
+}
+.vcard-prose,
+.vcard address {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-style: normal;
+}
+.vcard-gallery {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.vcard-gallery figure {
+  margin: 0;
+  overflow: hidden;
+}
+.vcard-gallery-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--vcard-secondary);
+}
+.vcard-gallery figcaption {
+  font-size: 0.85em;
+  line-height: 1.5;
+  padding: 0.5rem 0;
+}
+.vcard-gallery-vertical {
+  grid-template-columns: 1fr;
+}
+.vcard-gallery-vertical .vcard-gallery-image {
+  aspect-ratio: 4/3;
+}
+.vcard-gallery-carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.75rem;
+}
+.vcard-gallery-carousel figure {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+}
+.vcard-gallery-mosaic figure:nth-child(3n + 1) {
+  grid-column: 1/-1;
+}
+.vcard-gallery-mosaic figure:nth-child(3n + 1) .vcard-gallery-image {
+  aspect-ratio: 2/1;
+}
+.vcard-gallery-filmstrip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.vcard-gallery-filmstrip .vcard-gallery-image {
+  aspect-ratio: 2/3;
+  border-radius: 0;
+}
+.vcard-gallery-spotlight figure:first-child {
+  grid-column: 1/-1;
+}
+.vcard-gallery-spotlight figure:first-child .vcard-gallery-image {
+  aspect-ratio: 4/3;
+}
+.vcard-gallery-tiles figure {
+  background: var(--vcard-secondary);
+  padding: 0.5rem;
+  border-radius: 12px;
+}
+.vcard-gallery-tiles .vcard-gallery-image {
+  border-radius: 6px;
+  aspect-ratio: 3/4;
+}
+.vcard-gallery-editorial {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+.vcard-gallery-editorial figure {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+.vcard-gallery-editorial figure:nth-child(even) {
+  direction: rtl;
+}
+.vcard-gallery-editorial figcaption {
+  direction: ltr;
+}
+.vcard-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.vcard-social a {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  min-height: 44px;
+  color: var(--vcard-heading);
+  background: var(--vcard-secondary);
+  border-radius: 8px;
+  max-width: 100%;
+}
+.vcard-social-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+}
+.vcard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.vcard-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 100px;
+  padding: 0.75rem;
+  min-height: 48px;
+  border-radius: 9px;
+  text-decoration: none;
+  background: var(--vcard-nav);
+  color: var(--vcard-on-nav);
+  font-weight: 600;
+}
+/* Executive: a fine rule, editorial type and an inset identity panel. */
+.vcard-executive {
+  border-radius: 4px;
+  border-top: 7px solid var(--vcard-accent);
+  box-shadow: 0 12px 32px #00000012;
+}
+.vcard-executive .vcard-profile {
+  padding: 1rem;
+  border-bottom: 1px solid var(--vcard-accent);
+}
+.vcard-executive .vcard-name {
+  font-family: Georgia, serif;
+  letter-spacing: -0.02em;
+}
+.vcard-executive .vcard-rule {
+  display: none;
+}
+.vcard-executive .vcard-contacts a {
+  background: var(--vcard-bg);
+  color: var(--vcard-heading);
+  border-radius: 2px;
+  border-left: 4px solid var(--vcard-accent);
+}
+/* Minimal: quiet, open whitespace with contact rows and restrained separators. */
+.vcard-minimal {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2rem 1.25rem;
+}
+.vcard-minimal .vcard-rule {
+  width: 24px;
+  height: 2px;
+  border-radius: 0;
+}
+.vcard-minimal .vcard-contacts a {
+  background: transparent;
+  color: var(--vcard-heading);
+  border: none;
+  border-bottom: 1px solid var(--vcard-secondary);
+  border-radius: 0;
+  padding: 1rem 0;
+}
+.vcard-minimal .vcard-contact-label {
+  font-size: 0.8em;
+}
+/* Creative: a rounded identity tile and pill-shaped links. */
+.vcard-creative {
+  border-radius: 32px 8px 32px 8px;
+  border: 2px solid var(--vcard-accent);
+}
+.vcard-creative .vcard-profile-inner {
+  background: var(--vcard-secondary);
+  padding: 1.5rem;
+  border-radius: 24px 4px 24px 4px;
+}
+.vcard-creative .vcard-rule {
+  width: 60%;
+  height: 8px;
+}
+.vcard-creative .vcard-contacts a {
+  border-radius: 24px 24px 24px 4px;
+}
+.vcard-creative .vcard-avatar {
+  border-radius: 24px 8px;
+}
+/* Portrait: a full-bleed cover with an overlapping portrait. */
+.vcard-portrait {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.vcard-portrait > section,
+.vcard-portrait > nav {
+  margin-left: 1.5rem;
+  margin-right: 1.5rem;
+}
+.vcard-portrait > section:last-child,
+.vcard-portrait > nav:last-child {
+  margin-bottom: 1.5rem;
+}
+.vcard-portrait .vcard-profile-inner {
+  padding: 1.5rem;
+  text-align: center;
+}
+.vcard-portrait .vcard-cover-wrap {
+  border-radius: 0;
+  margin: 0;
+}
+.vcard-portrait .vcard-cover-wrap::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 44%;
+  background: linear-gradient(to bottom, transparent 0%, var(--vcard-bg) 100%);
+  pointer-events: none;
+}
+.vcard-portrait .vcard-cover-wrap + .vcard-profile-inner {
+  padding-top: 0;
+}
+.vcard-portrait .vcard-cover-wrap + .vcard-profile-inner .vcard-avatar {
+  margin-top: -48px;
+  position: relative;
+}
+.vcard-portrait .vcard-rule {
+  display: none;
+}
+.vcard-portrait .vcard-contacts a {
+  border-radius: 14px;
+}
+/* Portfolio: a larger canvas, compact identity and a prominent gallery. */
+.vcard-portfolio {
+  max-width: 660px;
+  border-radius: 12px;
+  border-top: 12px solid var(--vcard-accent);
+}
+.vcard-portfolio .vcard-profile-inner {
+  border-bottom: 2px solid var(--vcard-secondary);
+  padding-bottom: 1.5rem;
+}
+.vcard-portfolio .vcard-rule {
+  width: 100%;
+  height: 2px;
+}
+.vcard-portfolio .vcard-contacts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.vcard-portfolio .vcard-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+}
+/* Nocturne: an engraved border, monogram-sized portrait and luminous fine rules. */
+.vcard-nocturne {
+  border: 1px solid var(--vcard-accent);
+  outline: 5px solid var(--vcard-secondary);
+  outline-offset: -10px;
+  border-radius: 8px;
+  padding: 2rem;
+}
+.vcard-nocturne .vcard-name {
+  font-family: Georgia, serif;
+  letter-spacing: 0.01em;
+}
+.vcard-nocturne .vcard-rule {
+  width: 100%;
+  height: 1px;
+}
+.vcard-nocturne .vcard-avatar {
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--vcard-accent);
+}
+.vcard-nocturne .vcard-contacts a {
+  background: transparent;
+  color: var(--vcard-heading);
+  border: 1px solid var(--vcard-accent);
+  border-radius: 0;
+}
+.vcard-entity-badge {
+  display: inline-block;
+  margin: 0 0 0.45rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--vcard-secondary);
+  color: var(--vcard-heading);
+}
+/* Wave (Template 1): vibrant gradient cover wave with overlapping avatar & pill contacts. */
+.vcard-wave {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.vcard-wave .vcard-profile {
+  position: relative;
+}
+.vcard-wave .vcard-profile:not(.has-cover)::before {
+  content: '';
+  display: block;
+  height: 112px;
+  background: linear-gradient(120deg, #22d3ee 0%, var(--vcard-accent) 62%, #ec4899 100%);
+  border-radius: 0 0 42% 58% / 0 0 26px 26px;
+}
+.vcard-wave .vcard-cover-wrap {
+  border-radius: 0 0 42% 58% / 0 0 28px 28px;
+  margin: 0;
+}
+.vcard-wave .vcard-profile-inner {
+  padding: 0 1.5rem 1.25rem;
+  margin-top: -42px;
+  position: relative;
+  text-align: center;
+}
+.vcard-wave .vcard-avatar {
+  border: 4px solid var(--vcard-bg);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+}
+.vcard-wave .vcard-rule {
+  display: none;
+}
+.vcard-wave > section,
+.vcard-wave > nav {
+  margin-left: 1.25rem;
+  margin-right: 1.25rem;
+}
+.vcard-wave > section:last-child,
+.vcard-wave > nav:last-child {
+  margin-bottom: 1.5rem;
+}
+.vcard-wave .vcard-contacts a {
+  border-radius: 999px;
+}
+/* Hero (Template 2): full-width uncropped cover smoothly fading into card content. */
+.vcard-hero {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.vcard-hero .vcard-profile:not(.has-cover)::before {
+  content: '';
+  display: block;
+  height: 126px;
+  background: linear-gradient(180deg, var(--vcard-accent) 0%, var(--vcard-secondary) 82%, var(--vcard-bg) 100%);
+}
+.vcard-hero .vcard-cover-wrap {
+  border-radius: 0;
+  margin: 0;
+}
+.vcard-hero .vcard-cover-wrap::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  background: linear-gradient(to bottom, transparent 0%, var(--vcard-bg) 100%);
+  pointer-events: none;
+}
+.vcard-hero .vcard-profile-inner {
+  padding: 0 1.5rem 1.15rem;
+  margin-top: -32px;
+  position: relative;
+}
+.vcard-hero .vcard-rule {
+  display: none;
+}
+.vcard-hero > section,
+.vcard-hero > nav {
+  margin-left: 1.25rem;
+  margin-right: 1.25rem;
+}
+.vcard-hero > section:last-child,
+.vcard-hero > nav:last-child {
+  margin-bottom: 1.5rem;
+}
+/* Arch (Template 3): curved arch hero header with full uncropped cover & soft elevation. */
+.vcard-arch {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 22px;
+}
+.vcard-arch .vcard-profile:not(.has-cover)::before {
+  content: '';
+  display: block;
+  height: 118px;
+  background: linear-gradient(135deg, var(--vcard-accent) 0%, var(--vcard-nav) 100%);
+  border-radius: 0 0 50% 50% / 0 0 34px 34px;
+}
+.vcard-arch .vcard-cover-wrap {
+  margin: 0;
+  border-radius: 0 0 50% 50% / 0 0 34px 34px;
+}
+.vcard-arch .vcard-profile-inner {
+  padding: 0 1.5rem 1.25rem;
+  margin-top: -38px;
+  position: relative;
+  text-align: center;
+}
+.vcard-arch .vcard-avatar {
+  border: 4px solid var(--vcard-bg);
+}
+.vcard-arch .vcard-rule {
+  display: none;
+}
+.vcard-arch > section,
+.vcard-arch > nav {
+  margin-left: 1.25rem;
+  margin-right: 1.25rem;
+}
+.vcard-arch > section:last-child,
+.vcard-arch > nav:last-child {
+  margin-bottom: 1.5rem;
+}
+/* Split (Template 4): diagonal banner cut with full uncropped cover. */
+.vcard-split {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.vcard-split .vcard-profile:not(.has-cover)::before {
+  content: '';
+  display: block;
+  height: 112px;
+  background: linear-gradient(135deg, var(--vcard-accent) 0%, var(--vcard-secondary) 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 0 100%);
+}
+.vcard-split .vcard-cover-wrap {
+  margin: 0;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%);
+}
+.vcard-split .vcard-profile-inner {
+  padding: 0 1.5rem 1.25rem;
+  margin-top: -32px;
+  position: relative;
+}
+.vcard-split .vcard-rule {
+  display: none;
+}
+.vcard-split > section,
+.vcard-split > nav {
+  margin-left: 1.25rem;
+  margin-right: 1.25rem;
+}
+.vcard-split > section:last-child,
+.vcard-split > nav:last-child {
+  margin-bottom: 1.5rem;
+}
+/* Fade: seamless deep cover-to-content melt for portrait and brand hero photos. */
+.vcard-fade {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 22px;
+}
+.vcard-fade .vcard-profile:not(.has-cover)::before {
+  content: '';
+  display: block;
+  height: 138px;
+  background: linear-gradient(180deg, var(--vcard-accent) 0%, var(--vcard-secondary) 65%, var(--vcard-bg) 100%);
+}
+.vcard-fade .vcard-cover-wrap {
+  border-radius: 0;
+  margin: 0;
+}
+.vcard-fade .vcard-cover-wrap::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 58%;
+  background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--vcard-bg) 72%, transparent) 62%, var(--vcard-bg) 100%);
+  pointer-events: none;
+}
+.vcard-fade .vcard-profile-inner {
+  padding: 0 1.5rem 1.25rem;
+  margin-top: -48px;
+  position: relative;
+}
+.vcard-fade .vcard-rule {
+  display: none;
+}
+.vcard-fade > section,
+.vcard-fade > nav {
+  margin-left: 1.25rem;
+  margin-right: 1.25rem;
+}
+.vcard-fade > section:last-child,
+.vcard-fade > nav:last-child {
+  margin-bottom: 1.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vcard * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

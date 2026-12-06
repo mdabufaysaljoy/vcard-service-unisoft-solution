@@ -1,0 +1,52 @@
+{
+  "name": "vcard-platform",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24 <27"
+  },
+  "scripts": {
+    "dev": "npm run build -w @vcard/contracts && npm run build -w @vcard/qr-engine && npm run build -w @vcard/card-renderer && dotenv -e .env -- tsx scripts/dev-check.ts && dotenv -e .env -- concurrently -k \"npm run dev -w @vcard/api\" \"npm run dev -w @vcard/web\"",
+    "build": "npm run build -w @vcard/contracts && npm run build -w @vcard/qr-engine && npm run build -w @vcard/card-renderer && npm run build -w @vcard/api && npm run build -w @vcard/web",
+    "typecheck": "npm run build -w @vcard/contracts && npm run build -w @vcard/qr-engine && npm run build -w @vcard/card-renderer && npm run typecheck --workspaces --if-present && tsc -p tsconfig.tests.json",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "npm run build -w @vcard/contracts && npm run build -w @vcard/qr-engine && vitest run --project unit",
+    "test:integration": "npm run build -w @vcard/contracts && npm run build -w @vcard/qr-engine && vitest run --project integration",
+    "test:e2e": "npm run build -w @vcard/contracts && npm run build -w @vcard/qr-engine && npm run build -w @vcard/card-renderer && npm run build -w @vcard/api && tsx scripts/test-e2e.ts",
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:integration && npm run build && npm run test:e2e",
+    "owner:bootstrap": "npm run build -w @vcard/contracts && dotenv -e .env -- tsx scripts/owner.ts bootstrap",
+    "owner:reset-password": "npm run build -w @vcard/contracts && dotenv -e .env -- tsx scripts/owner.ts reset-password",
+    "migrate": "npm run build -w @vcard/contracts && dotenv -e .env -- tsx scripts/owner.ts migrate",
+    "backup:create": "dotenv -e .env -- tsx scripts/backup.ts create",
+    "backup:verify": "tsx scripts/backup.ts verify",
+    "release:prepare": "npm run build -w @vcard/contracts && tsx scripts/release-config.ts",
+    "backup:restore": "tsx scripts/backup.ts restore",
+    "test:release": "npm run build -w @vcard/contracts && tsx scripts/test-release.ts",
+    "account:reset-password": "npm run build -w @vcard/contracts && dotenv -e .env -- tsx scripts/owner.ts reset-account-password"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.19.4",
+    "@types/supertest": "^7.2.1",
+    "axe-core": "4.11.0",
+    "concurrently": "^10.0.7",
+    "dotenv-cli": "^11.1.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "mongodb-memory-server": "^11.4.0",
+    "prettier": "^3.10.1",
+    "supertest": "^7.3.2",
+    "tar-stream": "3.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}
