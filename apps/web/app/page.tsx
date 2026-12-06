@@ -20,17 +20,53 @@ const useCases = [
 ] as const;
 
 const steps = [
-  { num: '01', icon: 'cards', title: 'Pick card type', sub: 'Company, agency or personal.' },
-  { num: '02', icon: 'media', title: 'Design live', sub: 'Templates, photos, maps & links.' },
-  { num: '03', icon: 'presets', title: 'Style your QR', sub: 'Frames, shapes, logos & PDF.' },
-  { num: '04', icon: 'analytics', title: 'Share & track', sub: 'Permanent link with live stats.' },
+  {
+    num: '01',
+    icon: 'cards',
+    title: 'Pick card type',
+    sub: 'Company, agency or personal.',
+  },
+  {
+    num: '02',
+    icon: 'media',
+    title: 'Design live',
+    sub: 'Templates, photos, maps & links.',
+  },
+  {
+    num: '03',
+    icon: 'presets',
+    title: 'Style your QR',
+    sub: 'Frames, shapes, logos & PDF.',
+  },
+  {
+    num: '04',
+    icon: 'analytics',
+    title: 'Share & track',
+    sub: 'Permanent link with live stats.',
+  },
 ] as const;
 
 const benefits = [
-  { metric: '∞', title: 'Never reprint', sub: 'Edit anytime. Same QR forever.' },
-  { metric: '1-Tap', title: 'Instant .vcf', sub: 'Saves contact & photo directly.' },
-  { metric: '0', title: 'Ad trackers', sub: 'Private drafts. Clean analytics.' },
-  { metric: 'Live', title: 'Real metrics', sub: 'Views, QR scans & downloads.' },
+  {
+    metric: '∞',
+    title: 'Never reprint',
+    sub: 'Edit anytime. Same QR forever.',
+  },
+  {
+    metric: '1-Tap',
+    title: 'Instant .vcf',
+    sub: 'Saves contact & photo directly.',
+  },
+  {
+    metric: '0',
+    title: 'Ad trackers',
+    sub: 'Private drafts. Clean analytics.',
+  },
+  {
+    metric: 'Live',
+    title: 'Real metrics',
+    sub: 'Views, QR scans & downloads.',
+  },
 ] as const;
 
 const compareRows = [
@@ -113,7 +149,9 @@ export default async function Home() {
                 <div className="store-avatar">
                   <WorkspaceIcon name="cards" />
                 </div>
-                <p className="store-preview-label">COMPANY · AGENCY · PERSONAL</p>
+                <p className="store-preview-label">
+                  COMPANY · AGENCY · PERSONAL
+                </p>
                 <h2>
                   Your brand.
                   <br />
@@ -173,7 +211,9 @@ export default async function Home() {
                 </div>
               </div>
               <h3>20+ Visual Templates</h3>
-              <p>Wave, Fade, Arch, Split &amp; dark styles with live preview.</p>
+              <p>
+                Wave, Fade, Arch, Split &amp; dark styles with live preview.
+              </p>
             </article>
 
             <article className="store-bento-card">
@@ -258,7 +298,9 @@ export default async function Home() {
         >
           <div className="store-section-heading">
             <p className="eyebrow">Use cases</p>
-            <h2 id="usecases-title">Built for teams, brands &amp; solo pros.</h2>
+            <h2 id="usecases-title">
+              Built for teams, brands &amp; solo pros.
+            </h2>
           </div>
           <div className="store-usecase-tiles">
             {useCases.map((u) => (
@@ -319,7 +361,10 @@ export default async function Home() {
             ))}
           </div>
 
-          <div className="store-vs-grid" aria-label="Paper versus Digital comparison">
+          <div
+            className="store-vs-grid"
+            aria-label="Paper versus Digital comparison"
+          >
             {compareRows.map(([label, paper, digital]) => (
               <div className="store-vs-row" key={label}>
                 <strong className="store-vs-label">{label}</strong>

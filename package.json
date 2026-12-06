@@ -27,7 +27,7 @@
     "backup:verify": "tsx scripts/backup.ts verify",
     "release:prepare": "npm run build -w @vcard/contracts && tsx scripts/release-config.ts",
     "backup:restore": "tsx scripts/backup.ts restore",
-    "test:release": "npm run build -w @vcard/contracts && tsx scripts/test-release.ts",
+    "test:release": "npm run build -w @vcard/contracts && npm run build -w @vcard/qr-engine && tsx scripts/test-release.ts",
     "account:reset-password": "npm run build -w @vcard/contracts && dotenv -e .env -- tsx scripts/owner.ts reset-account-password"
   },
   "devDependencies": {

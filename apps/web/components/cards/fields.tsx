@@ -144,7 +144,8 @@ export function Select<T extends string>({
       <span id={id}>{label}</span>
       <div className="visual-options" role="group" aria-label={label}>
         {options.map((v) => {
-          const text = labels?.[v] ?? `${v[0]?.toUpperCase() ?? ''}${v.slice(1)}`;
+          const text =
+            labels?.[v] ?? `${v[0]?.toUpperCase() ?? ''}${v.slice(1)}`;
           return (
             <button
               type="button"

@@ -287,7 +287,10 @@ export function ColorHexInput({
           }}
           aria-invalid={!/^#[0-9a-fA-F]{6}$/.test(input)}
         />
-        <label className="studio-color-swatch-btn" aria-label={`${label} picker`}>
+        <label
+          className="studio-color-swatch-btn"
+          aria-label={`${label} picker`}
+        >
           <span
             className="studio-color-swatch-box"
             style={{ backgroundColor: value }}
@@ -385,7 +388,9 @@ export function GalleryLayoutIcon({ layout }: { layout: string }) {
   }
 }
 
-export const socialBrandColors: Partial<Record<SocialPlatform, { bg: string; fg: string; abbr: string }>> = {
+export const socialBrandColors: Partial<
+  Record<SocialPlatform, { bg: string; fg: string; abbr: string }>
+> = {
   Facebook: { bg: '#1877f2', fg: '#ffffff', abbr: 'f' },
   Instagram: { bg: '#e1306c', fg: '#ffffff', abbr: 'IG' },
   'Twitter/X': { bg: '#111827', fg: '#ffffff', abbr: '𝕏' },
@@ -427,102 +432,386 @@ export const socialBrandColors: Partial<Record<SocialPlatform, { bg: string; fg:
 export function QrFrameSvg({ kind }: { kind: string }) {
   if (kind === 'none') {
     return (
-      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <svg
+        width="44"
+        height="44"
+        viewBox="0 0 44 44"
+        fill="none"
+        aria-hidden="true"
+      >
         <circle cx="22" cy="22" r="14" stroke="currentColor" strokeWidth="2" />
         <path d="m12 12 20 20" stroke="currentColor" strokeWidth="2" />
       </svg>
     );
   }
   return (
-    <svg width="48" height="54" viewBox="0 0 48 54" fill="none" aria-hidden="true">
+    <svg
+      width="48"
+      height="54"
+      viewBox="0 0 48 54"
+      fill="none"
+      aria-hidden="true"
+    >
       {kind === 'outline' && (
         <>
-          <rect x="4" y="4" width="40" height="46" rx="6" stroke="currentColor" strokeWidth="2.5" />
-          <rect x="11" y="10" width="26" height="24" rx="2" fill="currentColor" opacity="0.2" />
-          <rect x="12" y="39" width="24" height="5" rx="2.5" fill="currentColor" />
+          <rect
+            x="4"
+            y="4"
+            width="40"
+            height="46"
+            rx="6"
+            stroke="currentColor"
+            strokeWidth="2.5"
+          />
+          <rect
+            x="11"
+            y="10"
+            width="26"
+            height="24"
+            rx="2"
+            fill="currentColor"
+            opacity="0.2"
+          />
+          <rect
+            x="12"
+            y="39"
+            width="24"
+            height="5"
+            rx="2.5"
+            fill="currentColor"
+          />
         </>
       )}
       {kind === 'ticket' && (
         <>
-          <rect x="4" y="4" width="40" height="46" rx="8" stroke="currentColor" strokeWidth="2.5" strokeDasharray="4 2" />
-          <rect x="11" y="10" width="26" height="24" rx="2" fill="currentColor" opacity="0.2" />
-          <rect x="10" y="38" width="28" height="7" rx="3" fill="currentColor" />
+          <rect
+            x="4"
+            y="4"
+            width="40"
+            height="46"
+            rx="8"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeDasharray="4 2"
+          />
+          <rect
+            x="11"
+            y="10"
+            width="26"
+            height="24"
+            rx="2"
+            fill="currentColor"
+            opacity="0.2"
+          />
+          <rect
+            x="10"
+            y="38"
+            width="28"
+            height="7"
+            rx="3"
+            fill="currentColor"
+          />
         </>
       )}
       {kind === 'banner' && (
         <>
-          <rect x="5" y="4" width="38" height="34" rx="5" stroke="currentColor" strokeWidth="2.2" />
-          <rect x="11" y="9" width="26" height="24" rx="2" fill="currentColor" opacity="0.2" />
+          <rect
+            x="5"
+            y="4"
+            width="38"
+            height="34"
+            rx="5"
+            stroke="currentColor"
+            strokeWidth="2.2"
+          />
+          <rect
+            x="11"
+            y="9"
+            width="26"
+            height="24"
+            rx="2"
+            fill="currentColor"
+            opacity="0.2"
+          />
           <path d="M4 38h40l-3 12H7L4 38Z" fill="currentColor" />
         </>
       )}
       {kind === 'badge' && (
         <>
-          <rect x="6" y="4" width="36" height="36" rx="10" stroke="currentColor" strokeWidth="2.2" />
-          <rect x="12" y="10" width="24" height="24" rx="2" fill="currentColor" opacity="0.2" />
-          <rect x="8" y="41" width="32" height="9" rx="4.5" fill="currentColor" />
+          <rect
+            x="6"
+            y="4"
+            width="36"
+            height="36"
+            rx="10"
+            stroke="currentColor"
+            strokeWidth="2.2"
+          />
+          <rect
+            x="12"
+            y="10"
+            width="24"
+            height="24"
+            rx="2"
+            fill="currentColor"
+            opacity="0.2"
+          />
+          <rect
+            x="8"
+            y="41"
+            width="32"
+            height="9"
+            rx="4.5"
+            fill="currentColor"
+          />
         </>
       )}
       {kind === 'envelope' && (
         <>
-          <rect x="4" y="6" width="40" height="42" rx="4" stroke="currentColor" strokeWidth="2.2" />
+          <rect
+            x="4"
+            y="6"
+            width="40"
+            height="42"
+            rx="4"
+            stroke="currentColor"
+            strokeWidth="2.2"
+          />
           <path d="M5 7l19 11L43 7" stroke="currentColor" strokeWidth="2" />
-          <rect x="12" y="18" width="24" height="18" rx="2" fill="currentColor" opacity="0.2" />
-          <rect x="10" y="40" width="28" height="5" rx="2" fill="currentColor" />
+          <rect
+            x="12"
+            y="18"
+            width="24"
+            height="18"
+            rx="2"
+            fill="currentColor"
+            opacity="0.2"
+          />
+          <rect
+            x="10"
+            y="40"
+            width="28"
+            height="5"
+            rx="2"
+            fill="currentColor"
+          />
         </>
       )}
       {kind === 'phone' && (
         <>
-          <rect x="8" y="3" width="32" height="48" rx="6" stroke="currentColor" strokeWidth="2.4" />
+          <rect
+            x="8"
+            y="3"
+            width="32"
+            height="48"
+            rx="6"
+            stroke="currentColor"
+            strokeWidth="2.4"
+          />
           <rect x="19" y="6" width="10" height="2" rx="1" fill="currentColor" />
-          <rect x="13" y="12" width="22" height="24" rx="2" fill="currentColor" opacity="0.2" />
-          <rect x="13" y="40" width="22" height="6" rx="3" fill="currentColor" />
+          <rect
+            x="13"
+            y="12"
+            width="22"
+            height="24"
+            rx="2"
+            fill="currentColor"
+            opacity="0.2"
+          />
+          <rect
+            x="13"
+            y="40"
+            width="22"
+            height="6"
+            rx="3"
+            fill="currentColor"
+          />
         </>
       )}
       {kind === 'ribbon' && (
         <>
           <path d="M16 4h16l-3 5H19l-3-5Z" fill="currentColor" />
-          <rect x="5" y="9" width="38" height="41" rx="5" stroke="currentColor" strokeWidth="2.2" />
-          <rect x="11" y="14" width="26" height="22" rx="2" fill="currentColor" opacity="0.2" />
-          <rect x="10" y="40" width="28" height="6" rx="3" fill="currentColor" />
+          <rect
+            x="5"
+            y="9"
+            width="38"
+            height="41"
+            rx="5"
+            stroke="currentColor"
+            strokeWidth="2.2"
+          />
+          <rect
+            x="11"
+            y="14"
+            width="26"
+            height="22"
+            rx="2"
+            fill="currentColor"
+            opacity="0.2"
+          />
+          <rect
+            x="10"
+            y="40"
+            width="28"
+            height="6"
+            rx="3"
+            fill="currentColor"
+          />
         </>
       )}
       {kind === 'speech' && (
         <>
-          <rect x="4" y="4" width="40" height="36" rx="9" stroke="currentColor" strokeWidth="2.2" />
+          <rect
+            x="4"
+            y="4"
+            width="40"
+            height="36"
+            rx="9"
+            stroke="currentColor"
+            strokeWidth="2.2"
+          />
           <path d="M16 40l-4 9 11-9" fill="currentColor" />
-          <rect x="11" y="10" width="26" height="24" rx="2" fill="currentColor" opacity="0.2" />
+          <rect
+            x="11"
+            y="10"
+            width="26"
+            height="24"
+            rx="2"
+            fill="currentColor"
+            opacity="0.2"
+          />
         </>
       )}
       {kind === 'card' && (
         <>
-          <rect x="4" y="4" width="40" height="46" rx="3" stroke="currentColor" strokeWidth="2.5" />
-          <rect x="8" y="8" width="32" height="28" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
-          <rect x="12" y="12" width="24" height="20" rx="1.5" fill="currentColor" opacity="0.2" />
-          <rect x="10" y="40" width="28" height="6" rx="2" fill="currentColor" />
+          <rect
+            x="4"
+            y="4"
+            width="40"
+            height="46"
+            rx="3"
+            stroke="currentColor"
+            strokeWidth="2.5"
+          />
+          <rect
+            x="8"
+            y="8"
+            width="32"
+            height="28"
+            rx="1.5"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          />
+          <rect
+            x="12"
+            y="12"
+            width="24"
+            height="20"
+            rx="1.5"
+            fill="currentColor"
+            opacity="0.2"
+          />
+          <rect
+            x="10"
+            y="40"
+            width="28"
+            height="6"
+            rx="2"
+            fill="currentColor"
+          />
         </>
       )}
       {kind === 'bag' && (
         <>
-          <path d="M16 11a8 8 0 0 1 16 0" stroke="currentColor" strokeWidth="2.2" />
-          <rect x="5" y="11" width="38" height="39" rx="5" stroke="currentColor" strokeWidth="2.2" />
-          <rect x="12" y="16" width="24" height="20" rx="2" fill="currentColor" opacity="0.2" />
-          <rect x="11" y="40" width="26" height="6" rx="3" fill="currentColor" />
+          <path
+            d="M16 11a8 8 0 0 1 16 0"
+            stroke="currentColor"
+            strokeWidth="2.2"
+          />
+          <rect
+            x="5"
+            y="11"
+            width="38"
+            height="39"
+            rx="5"
+            stroke="currentColor"
+            strokeWidth="2.2"
+          />
+          <rect
+            x="12"
+            y="16"
+            width="24"
+            height="20"
+            rx="2"
+            fill="currentColor"
+            opacity="0.2"
+          />
+          <rect
+            x="11"
+            y="40"
+            width="26"
+            height="6"
+            rx="3"
+            fill="currentColor"
+          />
         </>
       )}
       {kind === 'cup' && (
         <>
-          <rect x="6" y="7" width="30" height="42" rx="6" stroke="currentColor" strokeWidth="2.2" />
-          <path d="M36 16a7 9 0 0 1 0 18" stroke="currentColor" strokeWidth="2.2" />
-          <rect x="11" y="13" width="20" height="20" rx="2" fill="currentColor" opacity="0.2" />
-          <rect x="10" y="38" width="22" height="6" rx="3" fill="currentColor" />
+          <rect
+            x="6"
+            y="7"
+            width="30"
+            height="42"
+            rx="6"
+            stroke="currentColor"
+            strokeWidth="2.2"
+          />
+          <path
+            d="M36 16a7 9 0 0 1 0 18"
+            stroke="currentColor"
+            strokeWidth="2.2"
+          />
+          <rect
+            x="11"
+            y="13"
+            width="20"
+            height="20"
+            rx="2"
+            fill="currentColor"
+            opacity="0.2"
+          />
+          <rect
+            x="10"
+            y="38"
+            width="22"
+            height="6"
+            rx="3"
+            fill="currentColor"
+          />
         </>
       )}
       {kind === 'cloche' && (
         <>
           <circle cx="24" cy="7" r="3" fill="currentColor" />
-          <rect x="5" y="10" width="38" height="39" rx="10" stroke="currentColor" strokeWidth="2.2" />
-          <rect x="12" y="16" width="24" height="19" rx="2" fill="currentColor" opacity="0.2" />
+          <rect
+            x="5"
+            y="10"
+            width="38"
+            height="39"
+            rx="10"
+            stroke="currentColor"
+            strokeWidth="2.2"
+          />
+          <rect
+            x="12"
+            y="16"
+            width="24"
+            height="19"
+            rx="2"
+            fill="currentColor"
+            opacity="0.2"
+          />
           <rect x="8" y="41" width="32" height="6" rx="3" fill="currentColor" />
         </>
       )}
@@ -533,7 +822,13 @@ export function QrFrameSvg({ kind }: { kind: string }) {
 export function QrModuleSvg({ style }: { style: string }) {
   if (style === 'horizontal') {
     return (
-      <svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+      <svg
+        width="36"
+        height="36"
+        viewBox="0 0 36 36"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <rect x="3" y="4" width="18" height="6" rx="3" />
         <rect x="24" y="4" width="9" height="6" rx="3" />
         <rect x="3" y="15" width="10" height="6" rx="3" />
@@ -545,7 +840,13 @@ export function QrModuleSvg({ style }: { style: string }) {
   }
   if (style === 'vertical') {
     return (
-      <svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+      <svg
+        width="36"
+        height="36"
+        viewBox="0 0 36 36"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <rect x="4" y="3" width="6" height="18" rx="3" />
         <rect x="4" y="24" width="6" height="9" rx="3" />
         <rect x="15" y="3" width="6" height="10" rx="3" />
@@ -557,11 +858,20 @@ export function QrModuleSvg({ style }: { style: string }) {
   }
   if (style === 'diamond') {
     return (
-      <svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+      <svg
+        width="36"
+        height="36"
+        viewBox="0 0 36 36"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         {[7, 18, 29].flatMap((y) =>
           [7, 18, 29].map((x) =>
             x === 18 && y === 18 ? null : (
-              <path key={`${x}-${y}`} d={`M${x} ${y - 4.5}L${x + 4.5} ${y}L${x} ${y + 4.5}L${x - 4.5} ${y}Z`} />
+              <path
+                key={`${x}-${y}`}
+                d={`M${x} ${y - 4.5}L${x + 4.5} ${y}L${x} ${y + 4.5}L${x - 4.5} ${y}Z`}
+              />
             ),
           ),
         )}
@@ -570,7 +880,13 @@ export function QrModuleSvg({ style }: { style: string }) {
   }
   if (style === 'star') {
     return (
-      <svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+      <svg
+        width="36"
+        height="36"
+        viewBox="0 0 36 36"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         {[7, 18, 29].flatMap((y) =>
           [7, 18, 29].map((x) =>
             x === 18 && y === 18 ? null : (
@@ -593,7 +909,13 @@ export function QrModuleSvg({ style }: { style: string }) {
           ? 1.5
           : 0;
   return (
-    <svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+    <svg
+      width="36"
+      height="36"
+      viewBox="0 0 36 36"
+      fill="currentColor"
+      aria-hidden="true"
+    >
       <rect x="3" y="3" width="8" height="8" rx={rx} />
       <rect x="14" y="3" width="8" height="8" rx={style === 'mixed' ? 4 : rx} />
       <rect x="25" y="3" width="8" height="8" rx={rx} />
@@ -601,7 +923,13 @@ export function QrModuleSvg({ style }: { style: string }) {
       <rect x="25" y="14" width="8" height="8" rx={rx} />
       <rect x="3" y="25" width="8" height="8" rx={rx} />
       <rect x="14" y="25" width="8" height="8" rx={rx} />
-      <rect x="25" y="25" width="8" height="8" rx={style === 'mixed' ? 4 : rx} />
+      <rect
+        x="25"
+        y="25"
+        width="8"
+        height="8"
+        rx={style === 'mixed' ? 4 : rx}
+      />
     </svg>
   );
 }
@@ -616,22 +944,54 @@ export function QrCornerSvg({
   if (part === 'outer') {
     if (shape === 'leaf') {
       return (
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M12 4h12v12a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-4a8 8 0 0 1 8-8Z" stroke="currentColor" strokeWidth="3.2" />
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 28 28"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 4h12v12a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8v-4a8 8 0 0 1 8-8Z"
+            stroke="currentColor"
+            strokeWidth="3.2"
+          />
         </svg>
       );
     }
     if (shape === 'cut') {
       return (
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M9 4h10l5 5v10l-5 5H9l-5-5V9Z" stroke="currentColor" strokeWidth="3.2" />
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 28 28"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M9 4h10l5 5v10l-5 5H9l-5-5V9Z"
+            stroke="currentColor"
+            strokeWidth="3.2"
+          />
         </svg>
       );
     }
     const rx =
-      shape === 'circle' ? 12 : shape === 'cushion' ? 8 : shape === 'rounded' ? 5 : 1;
+      shape === 'circle'
+        ? 12
+        : shape === 'cushion'
+          ? 8
+          : shape === 'rounded'
+            ? 5
+            : 1;
     return (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 28 28"
+        fill="none"
+        aria-hidden="true"
+      >
         <rect
           x="4"
           y="4"
@@ -646,21 +1006,39 @@ export function QrCornerSvg({
   }
   if (shape === 'diamond') {
     return (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 28 28"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <path d="M14 4 24 14 14 24 4 14Z" />
       </svg>
     );
   }
   if (shape === 'star') {
     return (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 28 28"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <path d="M14 4 17 11 24 14 17 17 14 24 11 17 4 14 11 11Z" />
       </svg>
     );
   }
   if (shape === 'plus') {
     return (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 28 28"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <rect x="11" y="5" width="6" height="18" rx="1.5" />
         <rect x="5" y="11" width="18" height="6" rx="1.5" />
       </svg>
@@ -668,14 +1046,26 @@ export function QrCornerSvg({
   }
   if (shape === 'leaf') {
     return (
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 28 28"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <path d="M12 6h10v10a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-4a6 6 0 0 1 6-6Z" />
       </svg>
     );
   }
   const rx = shape === 'dot' ? 10 : shape === 'rounded' ? 4 : 1;
   return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 28 28"
+      fill="currentColor"
+      aria-hidden="true"
+    >
       <rect x="6" y="6" width="16" height="16" rx={rx} />
     </svg>
   );
@@ -685,12 +1075,45 @@ export function QrCorrectionSvg({ level }: { level: string }) {
   const density =
     level === 'H' ? 1 : level === 'Q' ? 0.85 : level === 'M' ? 0.65 : 0.45;
   return (
-    <svg width="46" height="46" viewBox="0 0 46 46" fill="currentColor" aria-hidden="true">
-      <rect x="3" y="3" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" strokeWidth="2.5" />
+    <svg
+      width="46"
+      height="46"
+      viewBox="0 0 46 46"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <rect
+        x="3"
+        y="3"
+        width="12"
+        height="12"
+        rx="1.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+      />
       <rect x="6.5" y="6.5" width="5" height="5" />
-      <rect x="31" y="3" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" strokeWidth="2.5" />
+      <rect
+        x="31"
+        y="3"
+        width="12"
+        height="12"
+        rx="1.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+      />
       <rect x="34.5" y="6.5" width="5" height="5" />
-      <rect x="3" y="31" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" strokeWidth="2.5" />
+      <rect
+        x="3"
+        y="31"
+        width="12"
+        height="12"
+        rx="1.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+      />
       <rect x="6.5" y="34.5" width="5" height="5" />
       <rect x="19" y="19" width="5" height="5" opacity={density} />
       <rect x="27" y="19" width="5" height="5" opacity={density} />
@@ -733,7 +1156,13 @@ export function QrLogoSvg({ kind }: { kind: string }) {
   }
   if (kind === 'none') {
     return (
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 26 26"
+        fill="none"
+        aria-hidden="true"
+      >
         <circle cx="13" cy="13" r="10" stroke="currentColor" strokeWidth="2" />
         <path d="m6 6 14 14" stroke="currentColor" strokeWidth="2" />
       </svg>
@@ -741,14 +1170,26 @@ export function QrLogoSvg({ kind }: { kind: string }) {
   }
   if (kind === 'diamond') {
     return (
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true">
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 26 26"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <path d="M13 3 23 13 13 23 3 13Z" />
       </svg>
     );
   }
   if (kind === 'plus') {
     return (
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true">
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 26 26"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <rect x="10.5" y="4" width="5" height="18" rx="1.5" />
         <rect x="4" y="10.5" width="18" height="5" rx="1.5" />
       </svg>
@@ -756,15 +1197,33 @@ export function QrLogoSvg({ kind }: { kind: string }) {
   }
   if (kind === 'person') {
     return (
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true">
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 26 26"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <circle cx="13" cy="8.5" r="4" />
         <path d="M5 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
       </svg>
     );
   }
   return (
-    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M13 17V6m0 0-4 4m4-4 4 4M5 19h16" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      width="26"
+      height="26"
+      viewBox="0 0 26 26"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      aria-hidden="true"
+    >
+      <path
+        d="M13 17V6m0 0-4 4m4-4 4 4M5 19h16"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

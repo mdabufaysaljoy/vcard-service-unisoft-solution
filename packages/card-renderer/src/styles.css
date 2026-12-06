@@ -559,7 +559,12 @@
   content: '';
   display: block;
   height: 112px;
-  background: linear-gradient(120deg, #22d3ee 0%, var(--vcard-accent) 62%, #ec4899 100%);
+  background: linear-gradient(
+    120deg,
+    #22d3ee 0%,
+    var(--vcard-accent) 62%,
+    #ec4899 100%
+  );
   border-radius: 0 0 42% 58% / 0 0 26px 26px;
 }
 .vcard-wave .vcard-cover-wrap {
@@ -601,7 +606,12 @@
   content: '';
   display: block;
   height: 126px;
-  background: linear-gradient(180deg, var(--vcard-accent) 0%, var(--vcard-secondary) 82%, var(--vcard-bg) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--vcard-accent) 0%,
+    var(--vcard-secondary) 82%,
+    var(--vcard-bg) 100%
+  );
 }
 .vcard-hero .vcard-cover-wrap {
   border-radius: 0;
@@ -642,7 +652,11 @@
   content: '';
   display: block;
   height: 118px;
-  background: linear-gradient(135deg, var(--vcard-accent) 0%, var(--vcard-nav) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--vcard-accent) 0%,
+    var(--vcard-nav) 100%
+  );
   border-radius: 0 0 50% 50% / 0 0 34px 34px;
 }
 .vcard-arch .vcard-cover-wrap {
@@ -680,7 +694,11 @@
   content: '';
   display: block;
   height: 112px;
-  background: linear-gradient(135deg, var(--vcard-accent) 0%, var(--vcard-secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--vcard-accent) 0%,
+    var(--vcard-secondary) 100%
+  );
   clip-path: polygon(0 0, 100% 0, 100% 72%, 0 100%);
 }
 .vcard-split .vcard-cover-wrap {
@@ -715,7 +733,12 @@
   content: '';
   display: block;
   height: 138px;
-  background: linear-gradient(180deg, var(--vcard-accent) 0%, var(--vcard-secondary) 65%, var(--vcard-bg) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--vcard-accent) 0%,
+    var(--vcard-secondary) 65%,
+    var(--vcard-bg) 100%
+  );
 }
 .vcard-fade .vcard-cover-wrap {
   border-radius: 0;
@@ -726,7 +749,12 @@
   position: absolute;
   inset: auto 0 0 0;
   height: 58%;
-  background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--vcard-bg) 72%, transparent) 62%, var(--vcard-bg) 100%);
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--vcard-bg) 72%, transparent) 62%,
+    var(--vcard-bg) 100%
+  );
   pointer-events: none;
 }
 .vcard-fade .vcard-profile-inner {

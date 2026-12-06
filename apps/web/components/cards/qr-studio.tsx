@@ -76,7 +76,11 @@ function PaintFields({
       </div>
       {isGradient && (
         <div className="studio-color-row">
-          <div className="studio-tabs" role="group" aria-label={`${name} gradient type`}>
+          <div
+            className="studio-tabs"
+            role="group"
+            aria-label={`${name} gradient type`}
+          >
             {(['linear', 'radial'] as const).map((kind) => (
               <button
                 key={kind}
@@ -531,7 +535,11 @@ export function QrStudio({ initial }: { initial: QrState }) {
               <h1>Design the QR</h1>
             </div>
             <div className="studio-toolbar-row">
-              <div className="studio-tabs" role="group" aria-label="QR design mode">
+              <div
+                className="studio-tabs"
+                role="group"
+                aria-label="QR design mode"
+              >
                 <button
                   type="button"
                   aria-pressed={qrTab === 'design'}
@@ -646,25 +654,23 @@ export function QrStudio({ initial }: { initial: QrState }) {
                         'cup',
                         'cloche',
                       ] as const
-                    ).map(
-                      (kind) => (
-                        <button
-                          key={kind}
-                          type="button"
-                          className="qr-visual-tile"
-                          aria-pressed={design.frame.kind === kind}
-                          onClick={() =>
-                            update({
-                              ...design,
-                              frame: { ...design.frame, kind },
-                            })
-                          }
-                        >
-                          <QrFrameSvg kind={kind} />
-                          <span>{kind[0]!.toUpperCase() + kind.slice(1)}</span>
-                        </button>
-                      ),
-                    )}
+                    ).map((kind) => (
+                      <button
+                        key={kind}
+                        type="button"
+                        className="qr-visual-tile"
+                        aria-pressed={design.frame.kind === kind}
+                        onClick={() =>
+                          update({
+                            ...design,
+                            frame: { ...design.frame, kind },
+                          })
+                        }
+                      >
+                        <QrFrameSvg kind={kind} />
+                        <span>{kind[0]!.toUpperCase() + kind.slice(1)}</span>
+                      </button>
+                    ))}
                   </div>
                   {design.frame.kind !== 'none' && (
                     <div className="studio-soft-box">
@@ -674,7 +680,10 @@ export function QrStudio({ initial }: { initial: QrState }) {
                         max={40}
                         path="frame.text"
                         onChange={(text) =>
-                          update({ ...design, frame: { ...design.frame, text } })
+                          update({
+                            ...design,
+                            frame: { ...design.frame, text },
+                          })
                         }
                         help="Up to 40 characters (Latin and Bengali supported)."
                       />
@@ -728,22 +737,20 @@ export function QrStudio({ initial }: { initial: QrState }) {
                         'diamond',
                         'star',
                       ] as const
-                    ).map(
-                      (module) => (
-                        <button
-                          key={module}
-                          type="button"
-                          className="qr-visual-tile"
-                          aria-pressed={design.module === module}
-                          onClick={() => update({ ...design, module })}
-                        >
-                          <QrModuleSvg style={module} />
-                          <span>
-                            {module[0]!.toUpperCase() + module.slice(1)}
-                          </span>
-                        </button>
-                      ),
-                    )}
+                    ).map((module) => (
+                      <button
+                        key={module}
+                        type="button"
+                        className="qr-visual-tile"
+                        aria-pressed={design.module === module}
+                        onClick={() => update({ ...design, module })}
+                      >
+                        <QrModuleSvg style={module} />
+                        <span>
+                          {module[0]!.toUpperCase() + module.slice(1)}
+                        </span>
+                      </button>
+                    ))}
                   </div>
                   <div className="studio-info-banner">
                     <StudioIcon name="info" />
@@ -801,27 +808,25 @@ export function QrStudio({ initial }: { initial: QrState }) {
                           'leaf',
                           'cut',
                         ] as const
-                      ).map(
-                        (outer) => (
-                          <button
-                            key={outer}
-                            type="button"
-                            className="qr-visual-tile"
-                            aria-pressed={design.corners.outer === outer}
-                            onClick={() =>
-                              update({
-                                ...design,
-                                corners: { ...design.corners, outer },
-                              })
-                            }
-                          >
-                            <QrCornerSvg part="outer" shape={outer} />
-                            <span>
-                              {outer[0]!.toUpperCase() + outer.slice(1)}
-                            </span>
-                          </button>
-                        ),
-                      )}
+                      ).map((outer) => (
+                        <button
+                          key={outer}
+                          type="button"
+                          className="qr-visual-tile"
+                          aria-pressed={design.corners.outer === outer}
+                          onClick={() =>
+                            update({
+                              ...design,
+                              corners: { ...design.corners, outer },
+                            })
+                          }
+                        >
+                          <QrCornerSvg part="outer" shape={outer} />
+                          <span>
+                            {outer[0]!.toUpperCase() + outer.slice(1)}
+                          </span>
+                        </button>
+                      ))}
                     </div>
                   </div>
                   <div className="field">
@@ -907,9 +912,7 @@ export function QrStudio({ initial }: { initial: QrState }) {
                         type="button"
                         className="qr-correction-card"
                         aria-pressed={design.correction === level}
-                        onClick={() =>
-                          update({ ...design, correction: level })
-                        }
+                        onClick={() => update({ ...design, correction: level })}
                       >
                         <QrCorrectionSvg level={level} />
                         <span className="qr-correction-meta">
@@ -966,7 +969,8 @@ export function QrStudio({ initial }: { initial: QrState }) {
                         onClick={() =>
                           update({
                             ...design,
-                            correction: kind === 'none' ? design.correction : 'H',
+                            correction:
+                              kind === 'none' ? design.correction : 'H',
                             logo: { ...design.logo, kind },
                           })
                         }
@@ -1077,7 +1081,10 @@ export function QrStudio({ initial }: { initial: QrState }) {
                   </button>
                 </div>
               </div>
-              <div className="studio-info-banner" style={{ marginBottom: '0.85rem' }}>
+              <div
+                className="studio-info-banner"
+                style={{ marginBottom: '0.85rem' }}
+              >
                 <StudioIcon name="info" />
                 <span>
                   IMPORTANT: Don&apos;t forget to test your QR code before

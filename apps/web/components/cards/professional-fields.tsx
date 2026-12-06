@@ -1090,7 +1090,13 @@ export function ProfessionalFields({
           return (
             <div className="studio-soft-box" key={l.id}>
               <div className="contact-row-footer">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.55rem',
+                  }}
+                >
                   <span
                     className="social-badge-circle"
                     style={{ backgroundColor: brand.bg, color: brand.fg }}
@@ -1155,7 +1161,11 @@ export function ProfessionalFields({
         })}
         <div className="field">
           <span>Add</span>
-          <div className="social-add-grid" role="group" aria-label="Add social network">
+          <div
+            className="social-add-grid"
+            role="group"
+            aria-label="Add social network"
+          >
             {socialPlatforms.map((platform) => {
               const brand = socialBrandColors[platform] ?? {
                 bg: '#475569',

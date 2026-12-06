@@ -60,7 +60,9 @@ export function CardEditor({
   const saved = useRef(JSON.stringify(form));
   const savePromise = useRef<Promise<Card> | null>(null);
   const allowLeave = useRef(false);
-  const lastPreview = useRef<PublicContent>(projectPublicContent(initial.draft));
+  const lastPreview = useRef<PublicContent>(
+    projectPublicContent(initial.draft),
+  );
   const previewContent = useMemo(() => {
     try {
       const next = projectPublicContent(form.draft);
@@ -401,7 +403,7 @@ export function CardEditor({
   const locked = !ready || busy || card.status === 'archived';
   const isOrg = Boolean(
     form.draft.profile.entityType &&
-      form.draft.profile.entityType !== 'individual',
+    form.draft.profile.entityType !== 'individual',
   );
   const phones = form.draft.contacts
     .map((c, idx) => ({ c, idx }))
@@ -612,7 +614,12 @@ export function CardEditor({
                     aria-label="This card represents"
                   >
                     {(
-                      ['individual', 'company', 'agency', 'organization'] as const
+                      [
+                        'individual',
+                        'company',
+                        'agency',
+                        'organization',
+                      ] as const
                     ).map((entityType) => (
                       <button
                         key={entityType}
