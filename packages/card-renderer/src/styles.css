@@ -774,6 +774,59 @@
 .vcard-fade > nav:last-child {
   margin-bottom: 1.5rem;
 }
+@media (max-width: 480px) {
+  .vcard {
+    padding: 1.15rem;
+    border-radius: 16px;
+  }
+  .vcard-wave > section,
+  .vcard-wave > nav,
+  .vcard-hero > section,
+  .vcard-hero > nav,
+  .vcard-arch > section,
+  .vcard-arch > nav,
+  .vcard-split > section,
+  .vcard-split > nav,
+  .vcard-fade > section,
+  .vcard-fade > nav,
+  .vcard-portrait > section,
+  .vcard-portrait > nav {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+  .vcard-wave .vcard-profile-inner,
+  .vcard-hero .vcard-profile-inner,
+  .vcard-arch .vcard-profile-inner,
+  .vcard-split .vcard-profile-inner,
+  .vcard-fade .vcard-profile-inner,
+  .vcard-portrait .vcard-profile-inner {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .vcard .vcard-name {
+    font-size: min(var(--vcard-heading-size), clamp(22px, 6.5vw, 34px));
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  .vcard-contacts a,
+  .vcard-invalid-contact {
+    padding: 0.75rem 0.85rem;
+  }
+  .vcard-contact-row {
+    gap: 0.65rem;
+  }
+  .vcard-contact-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .vcard-social a {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.9rem;
+  }
+  .vcard-map-frame {
+    height: 210px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .vcard * {
     scroll-behavior: auto !important;

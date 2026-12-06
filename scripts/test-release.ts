@@ -259,6 +259,15 @@ async function publicChecks(expectGrant = false) {
   assert.equal(blocked.status(), expectGrant ? 200 : 401);
 }
 try {
+  const hostUid =
+    process.platform === 'linux' && typeof process.getuid === 'function'
+      ? process.getuid()
+      : 1000;
+  const hostGid =
+    process.platform === 'linux' && typeof process.getgid === 'function'
+      ? process.getgid()
+      : 1000;
+  assert(hostUid > 0, 'Release fixture host UID must be non-root.');
   await step('local-only Docker and configuration', async () => {
     const endpoint = (
       await command('docker', [
@@ -277,14 +286,6 @@ try {
       [targetConfig, targetProject, 'vcard_restored'],
     ] as const) {
       await prepareRelease({ directory, origin, project, httpPort, database });
-      const hostUid =
-        process.platform === 'linux' && typeof process.getuid === 'function'
-          ? process.getuid()
-          : 1000;
-      const hostGid =
-        process.platform === 'linux' && typeof process.getgid === 'function'
-          ? process.getgid()
-          : 1000;
       await writeFile(
         join(directory, 'release.env'),
         (await readFile(join(directory, 'release.env'), 'utf8')) +
@@ -359,7 +360,7 @@ try {
     'non-root processes, isolated ports and secret-free web',
     async () => {
       for (const [service, uid] of [
-        ['api', '1000'],
+        ['api', String(hostUid)],
         ['web', '1000'],
         ['proxy', '101'],
         ['mongo', '999'],

@@ -4174,3 +4174,180 @@ button.preset-tile {
     gap: 0.4rem;
   }
 }
+
+/* ===== Comprehensive Mobile Responsiveness & Text-Wrap Safety ===== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.page-content,
+.studio-shell,
+.panel,
+.studio-card,
+.studio-card-body,
+.studio-subsection-body,
+.field,
+.contact-row-bar,
+.studio-soft-box,
+.card-tile,
+.card-tile-body {
+  min-width: 0;
+  max-width: 100%;
+}
+.studio-card-heading {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.studio-card-heading strong,
+.studio-card-heading span,
+.address-value,
+.card-views-row a,
+.notice p,
+.notice li {
+  overflow-wrap: anywhere;
+}
+.store-header nav > a {
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .studio-shell {
+    padding: 0 1rem 2.5rem;
+  }
+  .studio-stepper {
+    position: static;
+    margin: 0 -1rem 1.25rem;
+    padding: 0.85rem 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .studio-steps-list {
+    gap: 0.35rem;
+  }
+  .studio-step-pill {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.82rem;
+  }
+  .studio-stepper-actions {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .phone-bezel {
+    max-width: 100%;
+  }
+}
+@media (max-width: 640px) {
+  .studio-shell {
+    padding: 0 0.75rem 2.5rem;
+  }
+  .studio-stepper {
+    margin: 0 -0.75rem 1rem;
+    padding: 0.75rem;
+  }
+  .studio-title-block h1 {
+    font-size: clamp(1.25rem, 5.5vw, 1.5rem);
+    line-height: 1.25;
+  }
+  .studio-toolbar-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+  .studio-card-header {
+    padding: 0.85rem 0.9rem;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .studio-icon-box {
+    width: 34px;
+    height: 34px;
+  }
+  .studio-card-body {
+    padding: 0.85rem 0.9rem 1rem;
+  }
+  .studio-soft-box {
+    padding: 0.75rem;
+  }
+  .contact-row-inputs,
+  .field-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .studio-color-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .studio-color-field {
+    flex: 1 1 auto;
+  }
+  .qr-visual-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  }
+  .qr-correction-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .phone-preview-shell {
+    padding: 0.85rem;
+    border-radius: 14px;
+  }
+  .phone-bezel {
+    border-width: 6px;
+    border-radius: 28px;
+  }
+  .card-views-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .card-views-counts {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .media-modal-backdrop {
+    padding: 0.65rem;
+  }
+  .media-modal-header,
+  .media-modal-search,
+  .media-modal-body,
+  .media-modal-footer {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+  .media-modal-search {
+    flex-direction: column;
+  }
+  .media-modal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .media-modal-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .visual-options button {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 400px) {
+  .store-hero h1 {
+    font-size: clamp(1.85rem, 8.2vw, 2.35rem);
+  }
+  .store-header nav {
+    gap: 0.45rem 0.7rem;
+    font-size: 0.78rem;
+  }
+  .store-usecase-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pill-btn-outline,
+  .pill-btn-primary {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.82rem;
+  }
+}

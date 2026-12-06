@@ -12,6 +12,7 @@ export default defineConfig({
         test: {
           name: 'integration',
           include: ['apps/api/test/*.integration.test.ts'],
+          fileParallelism: false,
           testTimeout: 30000,
           hookTimeout: 120000,
         },
